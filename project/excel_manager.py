@@ -1,5 +1,4 @@
 import pandas as pd
-# Import các lớp từ file models và service của bạn Core Logic viết
 from models import Instructor, Proctor, ExamSchedule
 from service import AssignmentService
 
@@ -12,7 +11,6 @@ class ExcelManager:
         danh_sach_cb = []
         
         for _, row in df.iterrows():
-            # Đọc dữ liệu từ các cột Excel (ép kiểu về string để tránh lỗi dữ liệu trống)
             p_id = str(row['MaCB']).strip()
             name = str(row['HoTen']).strip()
             phone = str(row['DienThoai']).strip()
@@ -20,7 +18,6 @@ class ExcelManager:
             loai_cb = str(row['LoaiCB']).strip()
             thong_tin_them = str(row['ThongTinThem']).strip()
             
-            # Dựa vào loại cán bộ để khởi tạo đúng Class
             if loai_cb == "Giảng viên":
                 cb = Instructor(p_id, name, phone, email, subject=thong_tin_them)
             else:
@@ -41,9 +38,9 @@ class ExcelManager:
                 class_code=str(row['MaLop']).strip(),
                 subject_name=str(row['TenMon']).strip(),
                 date=str(row['NgayThi']).strip(),
-                slot=int(row['KipThi']), # Ép kiểu về số nguyên theo yêu cầu Core Logic
+                slot=int(row['KipThi']), 
                 room=str(row['PhongThi']).strip(),
-                student_count=int(row['SiSo']) # Ép kiểu về số nguyên để check sĩ số >= 60
+                student_count=int(row['SiSo']) 
             )
             danh_sach_lich.append(schedule)
             
@@ -54,9 +51,7 @@ class ExcelManager:
         """Xuất danh sách phòng thi sau khi đã phân công ra file Excel"""
         data = []
         for s in schedules:
-            # Lấy tên các cán bộ đã được add vào danh sách s.assigned_proctors
             ten_can_bo = [p.name for p in s.assigned_proctors]
-            # Nối tên các cán bộ bằng dấu phẩy nếu có 2 người
             chuoi_can_bo = ", ".join(ten_can_bo) if ten_can_bo else "Chưa phân công"
             
             data.append({
@@ -76,7 +71,6 @@ class ExcelManager:
     @staticmethod
     def export_thong_ke_kinh_phi(schedules: list, proctors: list, file_output_path: str):
         """Sử dụng hàm calculate_statistics của bạn Core để xuất file kinh phí"""
-        # Gọi hàm tính toán tiền từ AssignmentService của bạn kia
         stats = AssignmentService.calculate_statistics(schedules, proctors)
         
         data = []
