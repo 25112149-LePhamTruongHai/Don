@@ -1,0 +1,3 @@
+Nguyen Van A    | 30 tuoi | Nam   | Cong nhan bac 5/10
+Tran Thi B      | 28 tuoi | Nu    | Ky su nganh CNTT
+Le Van C        | 35 tuoi | Nam   | Nhan vien: Ke toan

@@ -1,0 +1,3 @@
+HangDienMay('DM01', 'Tu lanh LG', 'LG', 12000000)
+HangSanhSu('SS01', 'Binh hoa', 'Minh Long', 350000)
+HangThucPham('TP01', 'Sua tuoi', 'Vinamilk', 32000)
